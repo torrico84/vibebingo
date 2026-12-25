@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#092b24">
+<title>VibeBingo</title>
+<link rel="stylesheet" href="css/styles.css"></head>
+<body>
+<main>
+<header><h1>VibeBingo</h1>
+<button id="reset" class="mini">Nueva partida</button></header>
+<div class="layout">
+<section class="panel draw">
+<div class="eyebrow">Última bola</div>
+<div class="ball" id="ball" aria-live="polite">?</div>
+<div class="count" id="count">0 de 90 bolas</div>
+<div class="track"><span id="progress"></span></div>
+<button class="primary" id="draw">Sacar y cantar bola</button>
+<div class="controls">
+<button id="repeat" disabled>🔊 Repetir</button>
+<button id="voice" aria-pressed="true">Voz activada</button></div>
+<div class="auto">
+<button id="auto">▶ Automático</button>
+<select id="interval" aria-label="Intervalo de extracción"><option value="5">5 segundos</option><option value="8" selected>8 segundos</option><option value="12">12 segundos</option><option value="15">15 segundos</option></select></div>
+<button id="testVoice" class="mini" style="width:100%">🔊 Probar sonido del locutor</button>
+<div id="audioStatus" class="audio-status" role="status">Locutor en español, audio incorporado</div>
+<audio id="player" preload="auto" playsinline></audio>
+</section>
+<section class="panel">
+<div class="history-wrap">
+<h2>Últimas bolas</h2>
+<div class="history" id="history"><span class="muted" style="background:none;width:auto;color:inherit">Aún no hay bolas</span></div></div>
+<h2>Tablero de números</h2>
+<div class="board" id="board"></div>
+<div class="legend"><span><i></i>Extraído</span><span><i class="last"></i>Última bola</span></div>
+</section></div>
+<section class="panel verify">
+<h2>Comprobar cartón</h2>
+<p class="sub">Escribe los cinco números de cada fila separados por espacios. Para comprobar solo una línea, rellena una única fila.</p>
+<form id="ticket">
+<div class="rows">
+<label>Fila 1<input id="row1" inputmode="text" placeholder="3 18 42 65 81" autocomplete="off"></label>
+<label>Fila 2<input id="row2" inputmode="text" placeholder="7 25 36 58 89" autocomplete="off"></label>
+<label>Fila 3<input id="row3" inputmode="text" placeholder="12 29 47 69 90" autocomplete="off"></label></div>
+<button type="submit">Comprobar línea o bingo</button></form>
+<div id="result" class="result" role="status"></div>
+<div class="footer">
+<button id="copy" class="mini">Copiar bolas extraídas</button>
+<button id="clear" class="mini">Limpiar cartón</button></div>
+</section>
+<p class="muted" id="copyStatus" role="status"></p>
+<p class="muted">Voz generada con IA · VibeBingo · <a style="color:inherit" href="audio/LICENSE.txt">CC BY 4.0</a></p>
+<footer class="muted" style="margin-top:16px;text-align:center;line-height:1.55">Proyecto creado íntegramente mediante <em>vibe coding</em>.<br>ChatGPT escribió todo el código siguiendo las instrucciones de Luis.</footer>
+</main>
+<script src="js/validation.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/bingo.js"></script>
+</body></html>
